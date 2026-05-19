@@ -1,0 +1,40 @@
+table users {
+    id uuid [pk]
+    name string 
+    email string [unique]
+    password string
+    email_verified_at timestamp [null]
+    created_at timestamp 
+    updated_at timestamp
+}
+
+table product_types {
+    id uuid [pk]
+    name string
+    created_at timestamp 
+    updated_at timestamp
+    deleted_at timestamp
+}
+
+table categories {
+    id uuid [pk]
+    name string 
+    created_at timestamp 
+    updated_at timestamp
+    deleted_at timestamp
+}
+
+table products {
+    id uuid [pk]
+    product_type_id uuid 
+    category_id uuid
+    name string
+    quantity int
+    sku string
+    price_cents int
+    promotion_price_cents int [null]
+    description text
+    created_at timestamp 
+    updated_at timestamp
+    deleted_at timestamp
+}

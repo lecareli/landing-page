@@ -8,6 +8,35 @@ table users {
     updated_at timestamp
 }
 
+table audit_logs {
+    id uuid [pk]
+    user_id uuid [ref: > users.id]
+    auditable_type string
+    auditable_id string
+    action string
+    old_values json [null]
+    new_values json [null]
+    ip_address string [null]
+    user_agent string [null]
+    created_at timestamp 
+}
+
+table system_errors {
+    id uuid [pk]
+    user_id string [null]
+    errorable_type string [null]
+    errorable_id string [null]
+    exception_type string [null]
+    message text [null]
+    method string [null]
+    url text [null]  
+    payload json [null]
+    stack_trace text [null]
+    ip_address string
+    created_at timestamp
+    updated_at timestamp
+}
+
 table product_types {
     id uuid [pk]
     name string
